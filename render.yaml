@@ -1,0 +1,27 @@
+# Render Blueprint: Render reads this file when you create a "Blueprint" from the repo.
+services:
+  - type: web
+    name: primeit-solutions
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Set these in the Render dashboard when prompted (they are not stored in git):
+      - key: SITE_URL        # e.g. https://primeitsolutions.tech
+        sync: false
+      - key: NOTIFY_TO       # inbox that receives enquiries, e.g. dev@primeitsolutions.tech
+        sync: false
+      - key: MAIL_FROM       # e.g. "PrimeIt Solutions <dev@primeitsolutions.tech>"
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false

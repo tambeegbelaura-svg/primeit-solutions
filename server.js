@@ -19,6 +19,8 @@ const POSTS_FILE = path.join(__dirname, 'data', 'posts.json');
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.disable('x-powered-by');
+// Behind a hosting proxy (Render): trust it so rate limiting sees each visitor's real IP and https URLs work.
+if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
 app.use(helmet());
 app.use(express.urlencoded({ extended: false, limit: '50kb' }));
 

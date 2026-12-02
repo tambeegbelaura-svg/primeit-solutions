@@ -40,6 +40,16 @@ Each enquiry emails your team (`NOTIFY_TO`) and sends the visitor a confirmation
 (for Gmail use an App Password). Without them, emails are only logged. Enquiries are always saved to
 `data/messages.json` first, so a mail failure never loses a message.
 
-## Deploying
-This app needs Node.js to run, so it can't be hosted on GitHub Pages (static files only).
-Use a Node host such as Render, Railway or a VPS: build command `npm install`, start command `npm start`.
+## Deploying on Render
+1. Push this repo to GitHub (already done if you are reading this there).
+2. On https://render.com choose **New → Blueprint**, connect the repo and apply `render.yaml`.
+3. When prompted, fill in `SITE_URL` (your public address) and the email settings (`NOTIFY_TO`, `MAIL_FROM`, `SMTP_*`).
+4. Render builds with `npm install`, starts with `npm start` and checks `/health`. Each push to `main` redeploys.
+
+Notes for the free plan:
+- The site sleeps after inactivity, so the first visit after a quiet spell is slow.
+- The disk is wiped on every deploy and restart, so `data/messages.json` is not permanent. Rely on the email notifications for enquiries, or use a paid plan with a disk.
+- Check Render's docs on outbound SMTP: free instances may block SMTP ports. If emails do not arrive, use a paid plan or an email provider with an HTTP API.
+- To use your own domain (e.g. primeitsolutions.tech), add it under the service's Settings → Custom Domains.
+
+GitHub Pages cannot host this app because it needs Node.js to run.
