@@ -18,7 +18,17 @@ lib/mailer.js        Email notifications (nodemailer)
 ## Pages
 `/` Home · `/about` · `/services` and `/services/software|hardware|networking` · `/academy` and one page per bootcamp and crash course (`/academy/<slug>`) · `/blog` and `/blog/<slug>` · `/contact` · `/sitemap.xml` · `/robots.txt`
 
-## Run
+## GitHub Pages (plain HTML + Bootstrap)
+The folder `docs/` is a complete static website (HTML, CSS, Bootstrap, images) that GitHub Pages serves for free.
+It is generated from the same templates and content, so it looks identical.
+
+- Live address: `https://tambeegbelaura-svg.github.io/primeit-solutions/`
+- Turn it on once: repo **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch `main`, folder `/docs` → Save**.
+- Update the site: edit `data/content.js` (or `data/posts.json` for the blog), then run `npm install` once and `npm run build:static`, and commit the changed `docs/` folder.
+- Custom domain at the root (e.g. `primeitsolutions.tech`): `BASE_PATH=/ SITE_URL=https://primeitsolutions.tech npm run build:static`, add a file `docs/CNAME` containing the domain, and set the DNS records GitHub shows under Settings → Pages.
+- GitHub has no server, so on this version the contact form opens WhatsApp or the visitor's email app with the message ready to send. For emailed enquiries without opening an app, use the Node version below on a host such as Render.
+
+## Run the Node.js version (full contact form with email notifications)
 
 ```bash
 npm install

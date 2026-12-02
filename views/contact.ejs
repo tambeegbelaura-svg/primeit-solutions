@@ -17,6 +17,7 @@
     </div>
 
     <div class="col-lg-7">
+      <% if (locals.isStatic) { %><%- include('partials/contact-form-static') %><% } else { %>
       <form class="card card-body p-4" method="post" action="/contact" novalidate>
         <% if (sent) { %><div class="alert alert-success" role="status"><i class="bi bi-check-circle me-2"></i>Thanks! We will get back to you shortly.</div><% } %>
         <% if (flash) { %><div class="alert alert-<%= flash.type %>" role="alert"><%= flash.text %></div><% } %>
@@ -52,6 +53,7 @@
           <div class="col-12"><button class="btn btn-primary rounded-pill px-4" type="submit">Send message</button></div>
         </div>
       </form>
+      <% } %>
     </div>
   </div>
 

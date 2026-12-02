@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "build:static": "node build-static.js"
   },
   "dependencies": {
     "bootstrap": "^5.3.3",

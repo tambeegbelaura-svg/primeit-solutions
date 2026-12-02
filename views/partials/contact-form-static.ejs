@@ -1,0 +1,35 @@
+<form id="contactForm" class="card card-body p-4" novalidate data-whatsapp="<%= company.whatsapp %>" data-email="<%= company.email %>">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label for="name" class="form-label">Name</label>
+      <input id="name" name="name" class="form-control" autocomplete="name" required>
+      <div class="invalid-feedback">Please enter your name.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="email" class="form-label">Email</label>
+      <input id="email" name="email" type="email" class="form-control" autocomplete="email" required>
+      <div class="invalid-feedback">Please enter a valid email address.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="interest" class="form-label">I’m interested in</label>
+      <select id="interest" name="interest" class="form-select">
+        <% interests.forEach((i) => { %><option><%= i %></option><% }) %>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label for="subject" class="form-label">Subject <span class="text-body-secondary">(optional)</span></label>
+      <input id="subject" name="subject" class="form-control" maxlength="120">
+    </div>
+    <div class="col-12">
+      <label for="message" class="form-label">Message</label>
+      <textarea id="message" name="message" rows="6" class="form-control" required></textarea>
+      <div class="invalid-feedback">Message must be at least 10 characters.</div>
+    </div>
+    <div class="col-12 d-flex flex-wrap gap-2">
+      <button type="button" id="sendWhatsapp" class="btn btn-success rounded-pill px-4"><i class="bi bi-whatsapp me-1"></i>Send on WhatsApp</button>
+      <button type="button" id="sendEmail" class="btn btn-primary rounded-pill px-4"><i class="bi bi-envelope me-1"></i>Send by email</button>
+    </div>
+    <p class="small text-body-secondary mb-0">Your message opens in WhatsApp or your email app, ready to send.</p>
+    <p id="formNote" class="small text-success mb-0" role="status"></p>
+  </div>
+</form>

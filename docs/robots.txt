@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tambeegbelaura-svg.github.io/primeit-solutions/sitemap.xml
