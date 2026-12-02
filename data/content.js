@@ -1,11 +1,11 @@
 export const company = {
   name: 'PrimeIt Solutions',
   tagline: 'Software · Hardware · Networking · Training',
-  email: 'hello@primeitsolutions.com',
-  phone: '+1 (555) 010-2030',
+  email: 'dev@primeitsolutions.tech',
+  phone: '+237 679 647 659',
   // WhatsApp number in international format, digits only (no + or spaces).
   whatsapp: '237679647659',
-  address: '123 Tech Avenue, Suite 400, Your City',
+  address: 'Molyko, Buea, Cameroon',
 };
 
 // Absolute "/#..." links work from every page, not just the home page.
