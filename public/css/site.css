@@ -80,3 +80,15 @@ body { -webkit-font-smoothing: antialiased; }
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
+
+/* ---- Company-site additions ---- */
+.dropdown-menu { --bs-dropdown-bg: #131f36; --bs-dropdown-border-color: var(--bs-border-color); --bs-dropdown-link-hover-bg: rgba(56, 189, 248, .12); --bs-dropdown-border-radius: 12px; }
+@media (min-width: 992px) { .site-nav .dropdown:hover > .dropdown-menu { display: block; margin-top: 0; } }
+.icon-box { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--bs-primary-bg-subtle); color: var(--bs-primary); font-size: 1.35rem; }
+.icon-box.wa { background: rgba(37, 211, 102, .15); color: #25d366; }
+.art-rounded { border: 1px solid var(--bs-border-color); aspect-ratio: 5 / 3; object-fit: cover; width: 100%; }
+.step { background: #131f36; border: 1px solid var(--bs-border-color); border-radius: 14px; padding: 1.25rem; }
+.step-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #04101f; font-weight: 700; }
+.accordion { --bs-accordion-bg: #131f36; --bs-accordion-border-color: var(--bs-border-color); --bs-accordion-btn-bg: #131f36; --bs-accordion-active-bg: #172640; --bs-accordion-active-color: var(--bs-body-color); --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(56, 189, 248, .25); }
+.breadcrumb { --bs-breadcrumb-divider-color: var(--bs-secondary-color); }
+.text-bg-secondary-subtle { background-color: rgba(148, 163, 184, .15); color: var(--bs-secondary-color); }

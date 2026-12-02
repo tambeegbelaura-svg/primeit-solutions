@@ -1,0 +1,38 @@
+<%- include('partials/head', { title: 'PrimeIt Academy | Bootcamps & Crash Courses in Buea', description: 'Hands-on tech training in Buea: full-stack web development and networking bootcamps, plus short crash courses in web, JavaScript, repair, networking, Office and cybersecurity.' }) %>
+<%- include('partials/navbar') %>
+
+<section class="page-top container">
+  <p class="eyebrow">PrimeIt Academy</p>
+  <h1 class="fw-bold">Learn tech skills by doing</h1>
+  <p class="lead text-body-secondary col-lg-8 px-0">
+    Hands-on training taught by working engineers. Choose an intensive bootcamp to launch a career,
+    or a short crash course to learn one skill fast.
+  </p>
+
+  <div class="row g-4 my-4">
+    <div class="col-md-6"><div class="card h-100"><div class="card-body">
+      <h2 class="h5"><i class="bi bi-rocket-takeoff text-primary me-2"></i>Bootcamps</h2>
+      <p class="small text-body-secondary mb-0">8 to 12 weeks. Beginner to job-ready, with a capstone project. Best for a career change or a full skill set.</p>
+    </div></div></div>
+    <div class="col-md-6"><div class="card h-100"><div class="card-body">
+      <h2 class="h5"><i class="bi bi-lightning-charge text-warning me-2"></i>Crash courses</h2>
+      <p class="small text-body-secondary mb-0">3 days to 2 weeks. One focused skill, learned quickly. Best when you need a result now.</p>
+    </div></div></div>
+  </div>
+
+  <h2 class="h3 mt-5 mb-4" id="bootcamps">Bootcamps</h2>
+  <div class="row g-4">
+    <% bootcamps.forEach((course) => { %><%- include('partials/course-card', { course }) %><% }) %>
+  </div>
+
+  <h2 class="h3 mt-5 mb-4" id="crash-courses">Crash courses</h2>
+  <div class="row g-3">
+    <% crash.forEach((course) => { %><%- include('partials/crash-card', { course }) %><% }) %>
+  </div>
+
+  <h2 class="h3 mt-5 mb-4">Questions about joining</h2>
+  <%- include('partials/faq', { id: 'faqAcademy' }) %>
+</section>
+
+<%- include('partials/cta', { heading: 'Ready to enrol?', text: 'Tell us which course you want and we will confirm the next intake and fees.', href: '/contact?interest=Bootcamp', button: 'Enrol interest' }) %>
+<%- include('partials/footer') %>

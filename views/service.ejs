@@ -1,0 +1,60 @@
+<%- include('partials/head', { title: service.title + ' | PrimeIt Solutions', description: service.short + ' ' + service.intro.slice(0, 100) }) %>
+<%- include('partials/navbar') %>
+
+<section class="page-top container">
+  <nav aria-label="breadcrumb"><ol class="breadcrumb small">
+    <li class="breadcrumb-item"><a href="/services">Services</a></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= service.title %></li>
+  </ol></nav>
+
+  <div class="row align-items-center g-4 g-lg-5">
+    <div class="col-lg-7">
+      <p class="eyebrow"><%= service.title %></p>
+      <h1 class="fw-bold"><%= service.short %></h1>
+      <p class="lead text-body-secondary"><%= service.intro %></p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a href="/contact?interest=<%= encodeURIComponent(service.interest) %>&subject=<%= encodeURIComponent('Quote: ' + service.title) %>" class="btn btn-primary rounded-pill px-4">Request a quote</a>
+        <a href="https://wa.me/<%= company.whatsapp %>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary rounded-pill px-4"><i class="bi bi-whatsapp me-1"></i>WhatsApp us</a>
+      </div>
+    </div>
+    <div class="col-lg-5"><img src="/img/<%= service.art %>.svg" class="img-fluid rounded-4 art-rounded" alt="" width="400" height="240"></div>
+  </div>
+
+  <h2 class="h3 mt-5 mb-4">What we offer</h2>
+  <div class="row g-4">
+    <% service.offerings.forEach((o) => { %>
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100"><div class="card-body">
+          <div class="icon-box mb-3"><i class="bi <%= o.icon %>"></i></div>
+          <h3 class="h6"><%= o.title %></h3>
+          <p class="small text-body-secondary mb-0"><%= o.text %></p>
+        </div></div>
+      </div>
+    <% }) %>
+  </div>
+
+  <div class="row g-4 mt-4">
+    <div class="col-lg-6">
+      <h2 class="h4 mb-3">A good fit for</h2>
+      <ul class="list-unstyled vstack gap-2">
+        <% service.goodFor.forEach((g) => { %><li class="d-flex gap-2"><i class="bi bi-check-circle-fill text-primary"></i><%= g %></li><% }) %>
+      </ul>
+    </div>
+    <% if (related) { %>
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-body p-4">
+        <span class="badge rounded-pill text-bg-primary-subtle mb-2">PrimeIt Academy</span>
+        <h2 class="h5">Want to learn this yourself?</h2>
+        <p class="text-body-secondary"><%= related.summary %></p>
+        <a href="/academy/<%= related.slug %>" class="btn btn-outline-secondary btn-sm rounded-pill"><%= related.title %> <i class="bi bi-arrow-right"></i></a>
+      </div></div>
+    </div>
+    <% } %>
+  </div>
+
+  <h2 class="h3 mt-5 mb-4">How we work</h2>
+  <%- include('partials/steps') %>
+</section>
+
+<%- include('partials/cta', { heading: 'Let’s talk about your ' + service.title.replace(' Services', '').toLowerCase() + ' needs', href: '/contact?interest=' + encodeURIComponent(service.interest), button: 'Request a quote' }) %>
+<%- include('partials/footer') %>

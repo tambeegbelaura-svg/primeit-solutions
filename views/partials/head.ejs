@@ -3,15 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= locals.title || 'PrimeIt Solutions | Software, Hardware & Networking' %></title>
-  <meta name="description" content="<%= locals.description || 'PrimeIt Solutions: software, hardware and networking services, plus tech bootcamps and crash courses.' %>">
+  <title><%= locals.title || 'PrimeIt Solutions | Software, Hardware & Networking in Buea' %></title>
+  <meta name="description" content="<%= locals.description || 'PrimeIt Solutions in Buea, Cameroon: software, hardware and networking services, plus tech bootcamps and crash courses.' %>">
   <meta name="theme-color" content="#0b1220">
+  <link rel="canonical" href="<%= canonical %>">
   <meta property="og:title" content="<%= locals.title || 'PrimeIt Solutions' %>">
   <meta property="og:description" content="<%= locals.description || 'Software, hardware and networking services, plus bootcamps and crash courses.' %>">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="<%= canonical %>">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json"><%- orgLd %></script>
 </head>
 <body>
+<a class="visually-hidden-focusable position-absolute p-2 bg-primary text-dark" href="#main">Skip to content</a>

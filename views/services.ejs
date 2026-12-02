@@ -1,0 +1,29 @@
+<%- include('partials/head', { title: 'Services | PrimeIt Solutions', description: 'Software, hardware and networking services for businesses, schools and individuals in Buea, Cameroon.' }) %>
+<%- include('partials/navbar') %>
+
+<section class="page-top container">
+  <p class="eyebrow">Services</p>
+  <h1 class="fw-bold">Everything your technology needs, from one team</h1>
+  <p class="lead text-body-secondary col-lg-8 px-0">Software, hardware and networking planned together, so your systems fit each other and keep working.</p>
+
+  <% services.forEach((s, i) => { %>
+    <div class="row align-items-center g-4 g-lg-5 mt-4 <%= i % 2 ? 'flex-lg-row-reverse' : '' %>">
+      <div class="col-lg-5"><img src="/img/<%= s.art %>.svg" class="img-fluid rounded-4 art-rounded" alt="" loading="lazy" width="400" height="240"></div>
+      <div class="col-lg-7">
+        <div class="icon-box mb-3"><i class="bi <%= s.icon %>"></i></div>
+        <h2 class="h3"><%= s.title %></h2>
+        <p class="text-body-secondary"><%= s.intro %></p>
+        <ul class="list-unstyled row row-cols-sm-2 g-1 mb-3">
+          <% s.offerings.forEach((o) => { %><li class="col d-flex gap-2 small"><i class="bi bi-check2 text-primary"></i><%= o.title %></li><% }) %>
+        </ul>
+        <a href="/services/<%= s.slug %>" class="btn btn-primary rounded-pill px-4">Explore <%= s.title.replace(' Services', '').toLowerCase() %> services</a>
+      </div>
+    </div>
+  <% }) %>
+
+  <h2 class="h3 mt-5 mb-3">How we work</h2>
+  <%- include('partials/steps') %>
+</section>
+
+<%- include('partials/cta', { heading: 'Not sure what you need?', text: 'Describe the problem and we will recommend the simplest solution.', button: 'Talk to us' }) %>
+<%- include('partials/footer') %>

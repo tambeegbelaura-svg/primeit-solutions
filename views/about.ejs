@@ -1,0 +1,61 @@
+<%- include('partials/head', { title: 'About | PrimeIt Solutions', description: 'PrimeIt Solutions is a technology company in Molyko, Buea offering software, hardware and networking services and training through PrimeIt Academy.' }) %>
+<%- include('partials/navbar') %>
+
+<section class="page-top container">
+  <p class="eyebrow">About us</p>
+  <h1 class="fw-bold">Engineers and educators under one roof</h1>
+  <div class="row gy-5 gx-lg-5 mt-1">
+    <div class="col-lg-7">
+      <p class="lead text-body-secondary">
+        PrimeIt Solutions is a technology company in Molyko, Buea. We build software, supply and repair
+        hardware, and design and maintain networks for businesses, schools and individuals.
+      </p>
+      <p class="text-body-secondary">
+        Through PrimeIt Academy we also teach the skills we use every day, in bootcamps and crash courses,
+        so that more people in our community can work confidently in technology. Because we both deliver
+        projects and train people, we explain our work in plain language and leave you able to run your own systems.
+      </p>
+      <h2 class="h4 mt-4 mb-3">What we do</h2>
+      <ul class="list-unstyled vstack gap-3">
+        <% services.forEach((s) => { %>
+          <li class="d-flex gap-3"><div class="icon-box flex-shrink-0"><i class="bi <%= s.icon %>"></i></div>
+            <div><a class="fw-semibold text-reset text-decoration-none" href="/services/<%= s.slug %>"><%= s.title %></a><div class="small text-body-secondary"><%= s.short %></div></div></li>
+        <% }) %>
+        <li class="d-flex gap-3"><div class="icon-box flex-shrink-0"><i class="bi bi-mortarboard"></i></div>
+          <div><a class="fw-semibold text-reset text-decoration-none" href="/academy">PrimeIt Academy</a><div class="small text-body-secondary">Bootcamps and crash courses taught by working technicians.</div></div></li>
+      </ul>
+    </div>
+    <div class="col-lg-5">
+      <div class="vstack gap-3">
+        <% values.forEach(([title, text]) => { %>
+          <div class="card value-card"><div class="card-body py-3">
+            <h3 class="h6 mb-1"><%= title %></h3>
+            <p class="small text-body-secondary mb-0"><%= text %></p>
+          </div></div>
+        <% }) %>
+        <div class="card"><div class="card-body">
+          <h3 class="h6">Visit or contact us</h3>
+          <ul class="list-unstyled small vstack gap-2 mb-0 text-body-secondary">
+            <li><i class="bi bi-geo-alt text-primary me-2"></i><%= company.address %></li>
+            <li><i class="bi bi-telephone text-primary me-2"></i><%= company.phone %></li>
+            <li><i class="bi bi-envelope text-primary me-2"></i><a class="link-secondary" href="mailto:<%= company.email %>"><%= company.email %></a></li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="h3 mt-5 mb-4">Why people choose us</h2>
+  <div class="row g-4">
+    <% whyUs.forEach((w) => { %>
+      <div class="col-sm-6 col-lg-3">
+        <div class="icon-box mb-3"><i class="bi <%= w.icon %>"></i></div>
+        <h3 class="h6"><%= w.title %></h3>
+        <p class="small text-body-secondary mb-0"><%= w.text %></p>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/cta', { heading: 'Work with PrimeIt Solutions', button: 'Get in touch' }) %>
+<%- include('partials/footer') %>

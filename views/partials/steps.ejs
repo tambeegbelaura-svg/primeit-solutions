@@ -1,0 +1,11 @@
+<div class="row g-4">
+  <% steps.forEach((s, i) => { %>
+    <div class="col-sm-6 col-lg-3">
+      <div class="step h-100">
+        <span class="step-num"><%= i + 1 %></span>
+        <h3 class="h6 mt-3"><%= s.title %></h3>
+        <p class="small text-body-secondary mb-0"><%= s.text %></p>
+      </div>
+    </div>
+  <% }) %>
+</div>

@@ -5,14 +5,18 @@ Software, hardware and networking services, PrimeIt Academy (bootcamps and crash
 a blog, a contact form with email notifications and a WhatsApp button.
 
 ```
-server.js            Express app: pages, blog, contact form
-views/               EJS templates (index, blog, post, 404, 500, partials/)
+server.js            Express app: all pages, blog, contact form, sitemap
+views/               EJS templates (home, about, services, service, academy, course, blog, post, contact)
+views/partials/      navbar, footer, cards, FAQ, steps, call-to-action banner
 public/css/site.css  Theme on top of Bootstrap
 public/img/          Illustrations (SVG)
-data/content.js      <- edit company info, services, courses, WhatsApp number
+data/content.js      <- ALL page text: company info, services, courses, FAQs
 data/posts.json      <- blog posts live here
 lib/mailer.js        Email notifications (nodemailer)
 ```
+
+## Pages
+`/` Home · `/about` · `/services` and `/services/software|hardware|networking` · `/academy` and one page per bootcamp and crash course (`/academy/<slug>`) · `/blog` and `/blog/<slug>` · `/contact` · `/sitemap.xml` · `/robots.txt`
 
 ## Run
 
@@ -26,7 +30,8 @@ npm start          # production
 Bootstrap is installed from npm and served locally from `/vendor/bootstrap`, so no CDN is needed.
 
 ## Customise
-- Company details, services, courses, WhatsApp number: `data/content.js` (WhatsApp: international format, digits only).
+- Company details, services, courses, FAQs, WhatsApp number: `data/content.js` (WhatsApp: international format, digits only). Add a service or course by adding an object to its list; its page is created automatically.
+- Set `SITE_URL` in `.env` (e.g. `https://primeitsolutions.tech`) so the sitemap and canonical links use your real domain.
 - Blog: add an object to `data/posts.json`. Start a paragraph with `## ` for a heading. Reload the page, no rebuild.
 - Colours: the `[data-bs-theme='dark']` block at the top of `public/css/site.css`.
 

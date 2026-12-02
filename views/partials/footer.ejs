@@ -1,13 +1,39 @@
 </main>
 
-<footer class="border-top py-4 mt-5">
-  <div class="container d-flex flex-column flex-md-row justify-content-between gap-3 small text-body-secondary">
-    <span>© <%= year %> <%= company.name %>. All rights reserved.</span>
-    <ul class="nav gap-3">
-      <% navLinks.forEach((l) => { %>
-        <li><a class="link-secondary link-underline-opacity-0" href="<%= l.href %>"><%= l.label %></a></li>
-      <% }) %>
-    </ul>
+<footer class="border-top pt-5 pb-4 mt-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="d-flex align-items-center gap-2 fw-semibold text-reset text-decoration-none mb-3" href="/">
+          <span class="logo-mark">P</span><span>Prime<b class="text-primary">It</b> Solutions</span>
+        </a>
+        <p class="small text-body-secondary mb-0">Software, hardware and networking services, plus bootcamps and crash courses, from Molyko, Buea.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="h6">Services</h2>
+        <ul class="list-unstyled small vstack gap-2 mb-0">
+          <% services.forEach((s) => { %><li><a class="link-secondary text-decoration-none" href="/services/<%= s.slug %>"><%= s.title %></a></li><% }) %>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="h6">Company</h2>
+        <ul class="list-unstyled small vstack gap-2 mb-0">
+          <li><a class="link-secondary text-decoration-none" href="/academy">Academy</a></li>
+          <li><a class="link-secondary text-decoration-none" href="/about">About</a></li>
+          <li><a class="link-secondary text-decoration-none" href="/blog">Blog</a></li>
+          <li><a class="link-secondary text-decoration-none" href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h2 class="h6">Get in touch</h2>
+        <ul class="list-unstyled small vstack gap-2 mb-0 text-body-secondary">
+          <li><i class="bi bi-geo-alt text-primary me-2"></i><%= company.address %></li>
+          <li><i class="bi bi-telephone text-primary me-2"></i><%= company.phone %></li>
+          <li><i class="bi bi-envelope text-primary me-2"></i><a class="link-secondary" href="mailto:<%= company.email %>"><%= company.email %></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© <%= year %> <%= company.name %>. All rights reserved.</p>
   </div>
 </footer>
 

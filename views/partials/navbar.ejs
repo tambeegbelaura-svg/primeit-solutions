@@ -10,17 +10,37 @@
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-          <% navLinks.forEach((l) => { %>
-            <li class="nav-item">
-              <a class="nav-link <%= l.page && currentPath.startsWith('/' + l.page) ? 'active' : '' %>" href="<%= l.href %>"><%= l.label %></a>
-            </li>
-          <% }) %>
+          <li class="nav-item"><a class="nav-link <%= currentPath === '/' ? 'active' : '' %>" href="/">Home</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle <%= currentPath.startsWith('/services') ? 'active' : '' %>" href="/services" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/services">All services</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <% services.forEach((s) => { %>
+                <li><a class="dropdown-item" href="/services/<%= s.slug %>"><i class="bi <%= s.icon %> me-2 text-primary"></i><%= s.title %></a></li>
+              <% }) %>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle <%= currentPath.startsWith('/academy') ? 'active' : '' %>" href="/academy" role="button" data-bs-toggle="dropdown" aria-expanded="false">Academy</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/academy">All courses</a></li>
+              <li><a class="dropdown-item" href="/academy#bootcamps">Bootcamps</a></li>
+              <li><a class="dropdown-item" href="/academy#crash-courses">Crash courses</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link <%= currentPath === '/about' ? 'active' : '' %>" href="/about">About</a></li>
+          <li class="nav-item"><a class="nav-link <%= currentPath.startsWith('/blog') ? 'active' : '' %>" href="/blog">Blog</a></li>
+          <li class="nav-item"><a class="nav-link <%= currentPath === '/contact' ? 'active' : '' %>" href="/contact">Contact</a></li>
           <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <a class="btn btn-primary btn-sm rounded-pill px-3" href="/#contact">Contact Us</a>
+            <a class="btn btn-primary btn-sm rounded-pill px-3" href="/contact">Get a Quote</a>
           </li>
         </ul>
       </div>
     </div>
   </nav>
 </header>
-<main>
+<main id="main">
