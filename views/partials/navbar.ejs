@@ -1,0 +1,26 @@
+<header class="fixed-top">
+  <nav class="navbar navbar-expand-lg site-nav" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="/">
+        <span class="logo-mark">P</span>
+        <span>Prime<b class="text-primary">It</b> Solutions</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <% navLinks.forEach((l) => { %>
+            <li class="nav-item">
+              <a class="nav-link <%= l.page && currentPath.startsWith('/' + l.page) ? 'active' : '' %>" href="<%= l.href %>"><%= l.label %></a>
+            </li>
+          <% }) %>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a class="btn btn-primary btn-sm rounded-pill px-3" href="/#contact">Contact Us</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>

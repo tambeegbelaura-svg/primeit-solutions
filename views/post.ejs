@@ -1,0 +1,29 @@
+<%- include('partials/head', { title: post.title + ' | PrimeIt Solutions', description: post.excerpt }) %>
+<%- include('partials/navbar') %>
+
+<article class="page-top container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <a href="/blog" class="link-secondary text-decoration-none"><i class="bi bi-arrow-left"></i> All posts</a>
+      <div class="mt-3"><span class="badge rounded-pill text-bg-primary-subtle"><%= post.category %></span></div>
+      <h1 class="fw-bold mt-2"><%= post.title %></h1>
+      <p class="small text-body-secondary"><%= post.author %> · <%= fmtDate(post.date) %> · <%= post.readMinutes %> min read</p>
+      <img src="/img/<%= coverFor(post.category) %>.svg" class="img-fluid rounded-3 w-100 my-4 article-cover" alt="" width="400" height="240">
+
+      <div class="article-body">
+        <% post.content.forEach((block) => { %>
+          <% if (block.startsWith('## ')) { %><h2 class="h4 mt-4"><%= block.slice(3) %></h2>
+          <% } else { %><p><%= block %></p><% } %>
+        <% }) %>
+      </div>
+
+      <div class="card mt-5"><div class="card-body p-4">
+        <h2 class="h5">Need help with this?</h2>
+        <p class="text-body-secondary">Talk to PrimeIt Solutions about software, hardware, networking or training.</p>
+        <a href="/#contact" class="btn btn-primary rounded-pill px-4">Contact us</a>
+      </div></div>
+    </div>
+  </div>
+</article>
+
+<%- include('partials/footer') %>

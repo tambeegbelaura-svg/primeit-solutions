@@ -1,0 +1,22 @@
+<%- include('partials/head', { title: 'Blog | PrimeIt Solutions', description: 'Practical advice on software, hardware, networking and learning tech from the PrimeIt team.' }) %>
+<%- include('partials/navbar') %>
+
+<section class="page-top container">
+  <p class="eyebrow">Blog</p>
+  <h1 class="fw-bold">Insights from the PrimeIt team</h1>
+  <p class="lead text-body-secondary">Practical advice on software, hardware, networking and learning tech.</p>
+
+  <nav class="d-flex flex-wrap gap-2 my-4" aria-label="Filter posts">
+    <% ['All', ...categories].forEach((c) => { %>
+      <a href="<%= c === 'All' ? '/blog' : '/blog?category=' + encodeURIComponent(c) %>"
+         class="btn btn-sm rounded-pill <%= c === category ? 'btn-primary' : 'btn-outline-secondary' %>"
+         <%- c === category ? 'aria-current="true"' : '' %>><%= c %></a>
+    <% }) %>
+  </nav>
+
+  <div class="row g-4">
+    <% posts.forEach((post) => { %><%- include('partials/post-card', { post }) %><% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

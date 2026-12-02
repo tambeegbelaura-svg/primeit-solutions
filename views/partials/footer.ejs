@@ -1,0 +1,21 @@
+</main>
+
+<footer class="border-top py-4 mt-5">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-3 small text-body-secondary">
+    <span>© <%= year %> <%= company.name %>. All rights reserved.</span>
+    <ul class="nav gap-3">
+      <% navLinks.forEach((l) => { %>
+        <li><a class="link-secondary link-underline-opacity-0" href="<%= l.href %>"><%= l.label %></a></li>
+      <% }) %>
+    </ul>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/<%= company.whatsapp %>?text=<%= encodeURIComponent('Hello PrimeIt Solutions, I would like to make an enquiry.') %>"
+   target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+  <i class="bi bi-whatsapp fs-4"></i><span class="d-none d-sm-inline">Chat with us</span>
+</a>
+
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

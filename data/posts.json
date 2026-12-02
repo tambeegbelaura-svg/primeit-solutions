@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "how-to-choose-the-right-laptop-for-your-business",
+    "title": "How to Choose the Right Laptop for Your Business",
+    "category": "Hardware",
+    "excerpt": "Specs, warranties and total cost of ownership: what actually matters when equipping a team.",
+    "author": "PrimeIt Team",
+    "date": "2026-11-10",
+    "readMinutes": 4,
+    "content": [
+      "Buying laptops for a team is not the same as buying one for yourself. The cheapest option rarely stays cheapest once you count downtime, repairs and replacements.",
+      "## 1. Match the machine to the role",
+      "Office staff are well served by 8-16 GB of RAM and an SSD. Developers, designers and data analysts need 16-32 GB of RAM and a modern multi-core processor.",
+      "## 2. Look at total cost of ownership",
+      "A business-grade laptop with a 3-year on-site warranty often costs less over its life than a consumer model replaced after 18 months.",
+      "## 3. Plan for management and security",
+      "Choose devices that support disk encryption, fingerprint or TPM-based login and remote management, so a lost laptop never becomes a data breach."
+    ]
+  },
+  {
+    "slug": "home-and-office-wifi-why-your-network-is-slow",
+    "title": "Why Your Office Wi-Fi Is Slow (and How to Fix It)",
+    "category": "Networking",
+    "excerpt": "Five common causes of poor Wi-Fi and the practical fixes our network engineers apply.",
+    "author": "PrimeIt Team",
+    "date": "2026-11-03",
+    "readMinutes": 5,
+    "content": [
+      "Slow Wi-Fi is rarely an internet-speed problem. Most of the time it is a design or configuration problem inside the building.",
+      "## Poor access point placement",
+      "One router in a corner cannot cover a whole office. Several access points, placed after a site survey, give even coverage and fewer dropouts.",
+      "## Channel interference",
+      "Neighbouring networks compete on the same channels. Moving to 5 GHz and choosing clean channels often doubles real-world speeds.",
+      "## Old or consumer-grade equipment",
+      "Home routers struggle with 30+ devices. Business-grade switches, controllers and access points handle load and let you separate staff and guest traffic.",
+      "## Missing monitoring",
+      "Without monitoring you only find out about problems when staff complain. Simple dashboards show congestion before it hurts productivity."
+    ]
+  },
+  {
+    "slug": "why-every-business-needs-a-custom-web-app",
+    "title": "Is a Custom Web App Right for Your Business?",
+    "category": "Software",
+    "excerpt": "When off-the-shelf tools stop working and custom software starts paying for itself.",
+    "author": "PrimeIt Team",
+    "date": "2026-10-24",
+    "readMinutes": 4,
+    "content": [
+      "Spreadsheets and off-the-shelf tools get you far, until you start working around them instead of with them.",
+      "## Signs it is time",
+      "Staff re-enter the same data in several places, reports take hours to compile, or your process is unique and no tool fits it.",
+      "## Start small",
+      "Build the smallest version that solves the most painful problem, launch it, and improve it using real feedback. This keeps cost and risk low."
+    ]
+  },
+  {
+    "slug": "bootcamp-vs-crash-course-which-should-you-pick",
+    "title": "Bootcamp vs Crash Course: Which Should You Pick?",
+    "category": "Training",
+    "excerpt": "A quick guide to choosing between our intensive bootcamps and short crash courses.",
+    "author": "PrimeIt Academy",
+    "date": "2026-10-15",
+    "readMinutes": 3,
+    "content": [
+      "Both formats are hands-on, but they suit different goals and schedules.",
+      "## Choose a bootcamp if...",
+      "You want a career change or a complete skill set. Bootcamps run for several weeks, include real projects and take you from fundamentals to job-ready.",
+      "## Choose a crash course if...",
+      "You need one specific skill quickly, such as Excel, basic networking or HTML and CSS. Crash courses are short, focused and affordable.",
+      "## Not sure?",
+      "Start with a crash course. Many students continue into a bootcamp once they know they enjoy the field."
+    ]
+  }
+]
