@@ -23,7 +23,7 @@ The folder `docs/` is a complete static website (HTML, CSS, Bootstrap, images) t
 It is generated from the same templates and content, so it looks identical.
 
 - Live address: `https://tambeegbelaura-svg.github.io/primeit-solutions/`
-- Turn it on once: repo **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch `main`, folder `/docs` → Save**.
+- Turn it on once: repo **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch `main` → folder `/ (root)` or `/docs` → Save**. The build writes the finished site to both places, so either choice works.
 - Update the site: edit `data/content.js` (or `data/posts.json` for the blog), then run `npm install` once and `npm run build:static`, and commit the changed `docs/` folder.
 - Custom domain at the root (e.g. `primeitsolutions.tech`): `BASE_PATH=/ SITE_URL=https://primeitsolutions.tech npm run build:static`, add a file `docs/CNAME` containing the domain, and set the DNS records GitHub shows under Settings → Pages.
 - GitHub has no server, so on this version the contact form opens WhatsApp or the visitor's email app with the message ready to send. For emailed enquiries without opening an app, use the Node version below on a host such as Render.

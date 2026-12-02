@@ -97,4 +97,15 @@ await write(path.join(OUT, 'sitemap.xml'),
   urls.map((r) => `  <url><loc>${SITE}${r === '/' ? '/' : r + '/'}</loc></url>`).join('\n') + '\n</urlset>\n');
 await write(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 
+// ---- Mirror to the repo root so GitHub Pages works with either "/ (root)" or "/docs" ----
+// Only these generated names are touched; source files (views, data, server.js ...) are left alone.
+if (process.env.PUBLISH_ROOT !== '0') {
+  const generated = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', '.nojekyll', 'favicon.svg',
+    'css', 'img', 'js', 'vendor', 'about', 'academy', 'blog', 'contact', 'services'];
+  for (const name of generated) {
+    await fs.rm(path.join(root, name), { recursive: true, force: true });
+    await fs.cp(path.join(OUT, name), path.join(root, name), { recursive: true });
+  }
+}
+
 console.log(`Built ${urls.length + 1} pages into docs/ (base path "${BASE_URL}", site ${SITE})`);

@@ -1,0 +1,94 @@
+/* Small layer on top of Bootstrap 5.3: dark navy theme + a few custom pieces. */
+[data-bs-theme='dark'] {
+  --bs-body-bg: #0b1220;
+  --bs-body-bg-rgb: 11, 18, 32;
+  --bs-tertiary-bg: #0f1a2e;
+  --bs-tertiary-bg-rgb: 15, 26, 46;
+  --bs-border-color: #22314d;
+  --bs-primary: #38bdf8;
+  --bs-primary-rgb: 56, 189, 248;
+  --bs-link-color-rgb: 56, 189, 248;
+  --bs-link-hover-color-rgb: 125, 211, 252;
+  --bs-primary-bg-subtle: rgba(56, 189, 248, 0.14);
+  --bs-primary-text-emphasis: #7dd3fc;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { -webkit-font-smoothing: antialiased; }
+
+.btn-primary {
+  --bs-btn-color: #04101f;
+  --bs-btn-bg: #38bdf8;
+  --bs-btn-border-color: #38bdf8;
+  --bs-btn-hover-color: #04101f;
+  --bs-btn-hover-bg: #7dd3fc;
+  --bs-btn-hover-border-color: #7dd3fc;
+  --bs-btn-active-color: #04101f;
+  --bs-btn-active-bg: #7dd3fc;
+  --bs-btn-active-border-color: #7dd3fc;
+  font-weight: 600;
+}
+.text-bg-primary-subtle { background-color: var(--bs-primary-bg-subtle); color: var(--bs-primary-text-emphasis); }
+
+.card { --bs-card-bg: #131f36; --bs-card-border-color: var(--bs-border-color); --bs-card-border-radius: 14px; }
+.card-lift { transition: transform .2s ease, border-color .2s ease; }
+.card-lift:hover { transform: translateY(-4px); border-color: var(--bs-primary); }
+.card-lift:hover .art { transform: scale(1.03); }
+.art { aspect-ratio: 5 / 3; object-fit: cover; transition: transform .4s ease; border-bottom: 1px solid var(--bs-border-color); }
+.article-cover { aspect-ratio: 5 / 2; object-fit: cover; }
+.value-card { border-left: 3px solid var(--bs-primary); }
+
+/* Navbar */
+.site-nav { background: rgba(11, 18, 32, .96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--bs-border-color); }
+.site-nav .nav-link.active { color: var(--bs-primary); }
+.logo-mark {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, #38bdf8, #6366f1); color: #04101f; font-weight: 800;
+}
+
+/* Sections */
+.hero {
+  padding: 130px 0 70px;
+  background:
+    radial-gradient(600px 300px at 15% 10%, rgba(56, 189, 248, .18), transparent 70%),
+    radial-gradient(600px 300px at 85% 0%, rgba(99, 102, 241, .2), transparent 70%);
+}
+.hero-img { filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .35)); animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+.py-section { padding-block: 88px; }
+.page-top { padding-top: 120px; padding-bottom: 40px; min-height: 70vh; }
+.eyebrow { color: var(--bs-primary); font-weight: 600; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .5rem; }
+.gradient-text { background: linear-gradient(90deg, #38bdf8, #6366f1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cta-banner { background: linear-gradient(90deg, #0ea5e9, #6366f1); }
+.article-body p { font-size: 1.05rem; line-height: 1.8; color: var(--bs-secondary-color); }
+
+/* Floating WhatsApp button */
+.whatsapp-float {
+  position: fixed; right: 20px; bottom: 20px; z-index: 1040; display: inline-flex; align-items: center; gap: .6rem;
+  background: #25d366; color: #fff; padding: .75rem 1.1rem; border-radius: 999px; font-weight: 600; text-decoration: none;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, .4); transition: transform .2s;
+}
+.whatsapp-float:hover { color: #fff; transform: translateY(-3px) scale(1.03); }
+.whatsapp-float::after { content: ''; position: absolute; inset: 0; border-radius: 999px; border: 2px solid #25d366; animation: pulse 2.2s infinite; }
+@keyframes pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(1.35); opacity: 0; } }
+
+@media (max-width: 575.98px) {
+  .py-section { padding-block: 64px; }
+  .whatsapp-float { padding: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+/* ---- Company-site additions ---- */
+.dropdown-menu { --bs-dropdown-bg: #131f36; --bs-dropdown-border-color: var(--bs-border-color); --bs-dropdown-link-hover-bg: rgba(56, 189, 248, .12); --bs-dropdown-border-radius: 12px; }
+@media (min-width: 992px) { .site-nav .dropdown:hover > .dropdown-menu { display: block; margin-top: 0; } }
+.icon-box { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--bs-primary-bg-subtle); color: var(--bs-primary); font-size: 1.35rem; }
+.icon-box.wa { background: rgba(37, 211, 102, .15); color: #25d366; }
+.art-rounded { border: 1px solid var(--bs-border-color); aspect-ratio: 5 / 3; object-fit: cover; width: 100%; }
+.step { background: #131f36; border: 1px solid var(--bs-border-color); border-radius: 14px; padding: 1.25rem; }
+.step-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #04101f; font-weight: 700; }
+.accordion { --bs-accordion-bg: #131f36; --bs-accordion-border-color: var(--bs-border-color); --bs-accordion-btn-bg: #131f36; --bs-accordion-active-bg: #172640; --bs-accordion-active-color: var(--bs-body-color); --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(56, 189, 248, .25); }
+.breadcrumb { --bs-breadcrumb-divider-color: var(--bs-secondary-color); }
+.text-bg-secondary-subtle { background-color: rgba(148, 163, 184, .15); color: var(--bs-secondary-color); }
